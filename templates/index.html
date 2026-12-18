@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#153f31" />
+  <title>HuertoExperto | Asistente de cuidado de plantas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="topbar-huerto">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo" aria-label="HuertoExperto, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span>HuertoExperto</span>
+      </a>
+      <div class="nav-caption"><span class="status-dot"></span> Asistente inteligente de cultivo</div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-panel">
+      <div class="hero-content">
+        <span class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22v-7"/><path d="M12 15c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/>
+          </svg>
+          Cultiva con conocimiento
+        </span>
+        <h1 class="hero-title">Cuida tus plantas. <br>Entiende lo que necesitan.</h1>
+        <p class="hero-description">
+          Elige primero qué tipo de planta cuidas, luego indica el clima de tu zona y
+          finalmente marca las señales que notas para recibir una guía clara y práctica.
+        </p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="orb"></span>
+        <svg viewBox="0 0 160 180" fill="none">
+          <path d="M80 168V72" stroke="#DDF2DF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M79 111C45 111 25 89 25 56C58 56 79 77 79 111Z" fill="#A9DDB0" stroke="#E7F6E8" stroke-width="2"/>
+          <path d="M81 91C81 56 103 32 139 30C139 66 116 90 81 91Z" fill="#7BC68D" stroke="#E7F6E8" stroke-width="2"/>
+          <path d="M79 111L42 68M82 89L122 43" stroke="#DDF2DF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M47 168H113" stroke="#DDF2DF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M62 168L67 145H93L98 168" fill="#B7DDB8" stroke="#E7F6E8" stroke-width="2"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="stepper-bar" role="tablist" aria-label="Pasos del diagnóstico">
+        <button type="button" class="step-pill active" id="pill-1" onclick="irAPaso(1)">
+          <span class="step-num">1</span>
+          <span>Tipo de cultivo</span>
+        </button>
+        <button type="button" class="step-pill" id="pill-2" onclick="irAPaso(2)">
+          <span class="step-num">2</span>
+          <span>Clima y entorno</span>
+        </button>
+        <button type="button" class="step-pill" id="pill-3" onclick="irAPaso(3)">
+          <span class="step-num">3</span>
+          <span>Señales en la planta</span>
+        </button>
+      </div>
+
+      <form method="POST" id="diagnosisForm">
+        <!-- Paso 1: Tipo de cultivo -->
+        <div class="step-panel active" id="paso-1">
+          <div class="section-heading">
+            <div>
+              <h2 class="section-title">¿Qué tipo de planta o cultivo estás cuidando?</h2>
+              <p class="section-subtitle">Selecciona el grupo que mejor encaje con tu planta para orientar mejor la revisión.</p>
+            </div>
+          </div>
+
+          <div class="row senales-grid">
+            {% for clave, nombre in cultivos %}
+              <div class="col-12 col-md-6">
+                <label class="tarjeta-senal">
+                  <input type="radio" name="cultivo" value="{{ clave }}" {% if loop.first %}checked{% endif %} />
+                  <span class="check-visual" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="texto-senal">{{ nombre }}</span>
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="form-footer">
+            <p class="helper-text">Paso 1 de 3 · Al avanzar pasarás a revisar el clima del lugar.</p>
+            <div class="step-actions">
+              <button type="button" class="btn-diagnosticar" onclick="irAPaso(2)">
+                Siguiente
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 2: Clima -->
+        <div class="step-panel" id="paso-2">
+          <div class="section-heading">
+            <div>
+              <h2 class="section-title">¿Cómo está el clima donde tienes la planta?</h2>
+              <p class="section-subtitle">El calor, la lluvia o la humedad cambian mucho lo que la planta necesita.</p>
+            </div>
+          </div>
+
+          <div class="row senales-grid">
+            {% for clave, nombre in climas %}
+              <div class="col-12 col-md-4">
+                <label class="tarjeta-senal">
+                  <input type="radio" name="clima" value="{{ clave }}" {% if loop.index == 3 %}checked{% endif %} />
+                  <span class="check-visual" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="texto-senal">{{ nombre }}</span>
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="form-footer">
+            <p class="helper-text">Paso 2 de 3 · Luego verás las señales visibles en tu planta.</p>
+            <div class="step-actions">
+              <button type="button" class="btn-secundario" onclick="irAPaso(1)">Anterior</button>
+              <button type="button" class="btn-diagnosticar" onclick="irAPaso(3)">
+                Siguiente
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 3: Señales observables -->
+        <div class="step-panel" id="paso-3">
+          <div class="section-heading">
+            <div>
+              <h2 class="section-title">¿Qué observas en tu planta?</h2>
+              <p class="section-subtitle">Selecciona todas las señales que correspondan a su estado actual.</p>
+            </div>
+            <span class="selection-count" id="selectionCount" aria-live="polite">0 señales seleccionadas</span>
+          </div>
+
+          <div class="row senales-grid">
+            {% for clave, texto in senales %}
+              <div class="col-12 col-md-6">
+                <label class="tarjeta-senal">
+                  <input type="checkbox" name="senales" value="{{ clave }}" />
+                  <span class="check-visual" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="texto-senal">{{ texto }}</span>
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="form-footer">
+            <p class="helper-text">Paso 3 de 3 · Analizaremos tu cultivo, el clima y las señales marcadas.</p>
+            <div class="step-actions">
+              <button type="button" class="btn-secundario" onclick="irAPaso(2)">Anterior</button>
+              <button type="submit" class="btn-diagnosticar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v3M12 18v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/>
+                  <circle cx="12" cy="12" r="4"/>
+                </svg>
+                Analizar mi planta
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <p class="footer-note">HuertoExperto · Orientación para el cuidado responsable de tus cultivos</p>
+  </main>
+
+  <script>
+    function irAPaso(numero) {
+      for (let i = 1; i <= 3; i++) {
+        const panel = document.getElementById(`paso-${i}`);
+        const pill = document.getElementById(`pill-${i}`);
+        if (panel) panel.classList.toggle("active", i === numero);
+        if (pill) pill.classList.toggle("active", i === numero);
+      }
+      window.scrollTo({ top: 180, behavior: "smooth" });
+    }
+
+    const checkboxes = document.querySelectorAll('input[name="senales"]');
+    const counter = document.getElementById('selectionCount');
+
+    function updateCounter() {
+      const total = document.querySelectorAll('input[name="senales"]:checked').length;
+      counter.textContent = `${total} ${total === 1 ? 'señal seleccionada' : 'señales seleccionadas'}`;
+    }
+
+    checkboxes.forEach((checkbox) => checkbox.addEventListener('change', updateCounter));
+    updateCounter();
+  </script>
+</body>
+</html>

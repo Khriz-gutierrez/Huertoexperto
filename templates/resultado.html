@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#153f31" />
+  <title>Diagnóstico | HuertoExperto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="topbar-huerto">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo" aria-label="HuertoExperto, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span>HuertoExperto</span>
+      </a>
+      <div class="nav-caption"><span class="status-dot"></span> Análisis completado</div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-panel">
+      <div class="hero-content">
+        <span class="eyebrow">Informe de evaluación</span>
+        <h1 class="hero-title">Conoce mejor la salud de tu planta.</h1>
+        <p class="hero-description">
+          Revisión pensada para darte pasos claros según el tipo de cultivo y el clima de tu zona.
+        </p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="orb"></span>
+        <svg viewBox="0 0 160 180" fill="none">
+          <path d="M80 168V72" stroke="#DDF2DF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M79 111C45 111 25 89 25 56C58 56 79 77 79 111Z" fill="#A9DDB0" stroke="#E7F6E8" stroke-width="2"/>
+          <path d="M81 91C81 56 103 32 139 30C139 66 116 90 81 91Z" fill="#7BC68D" stroke="#E7F6E8" stroke-width="2"/>
+          <path d="M79 111L42 68M82 89L122 43" stroke="#DDF2DF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M47 168H113" stroke="#DDF2DF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M62 168L67 145H93L98 168" fill="#B7DDB8" stroke="#E7F6E8" stroke-width="2"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="result-heading">
+        <span class="result-heading-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/>
+          </svg>
+        </span>
+        <div>
+          <p class="result-kicker">Guía del asistente</p>
+          <h2 class="result-title">¿Qué le pasa a tu planta y cómo ayudarla?</h2>
+        </div>
+      </div>
+
+      <div class="tarjeta-diagnostico-principal">
+        <div class="encabezado-resultado">
+          <div class="diagnostico-identidad">
+            <span class="icono-estado {{ tipo_estado }}" aria-hidden="true">
+              {% if tipo_estado == "alerta" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                  <path d="M12 9v4M12 17h.01"/>
+                </svg>
+              {% elif tipo_estado == "moderado" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+                </svg>
+              {% else %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22v-7"/><path d="M12 15c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/>
+                </svg>
+              {% endif %}
+            </span>
+            <div>
+              <div class="result-kicker">Lo que probablemente ocurre</div>
+              <p class="problema-titulo">{{ diagnostico }}</p>
+            </div>
+          </div>
+          <span class="etiqueta-atencion {{ tipo_estado }}">{{ nivel_atencion }}</span>
+        </div>
+        <p class="motivo-texto"><strong>¿Por qué llegamos a esto?</strong> {{ motivo }}</p>
+      </div>
+
+      <div class="row result-columns">
+        <div class="col-12 col-lg-7 mb-3 mb-lg-0">
+          <div class="result-stack">
+            <section class="result-box recommendation">
+              <h3 class="result-box-heading">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18h6M10 22h4M8 14c-1.2-1-2-2.5-2-4a6 6 0 1 1 12 0c0 1.5-.8 3-2 4-.7.6-1 1.2-1 2h-6c0-.8-.3-1.4-1-2Z"/>
+                </svg>
+                Qué hacer paso a paso
+              </h3>
+              <p>{{ recomendacion }}</p>
+            </section>
+
+            <section class="result-box insumos">
+              <h3 class="result-box-heading">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22v-7"/><path d="M12 15c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7Z"/>
+                </svg>
+                Abonos o ayudas que puedes usar
+              </h3>
+              <p>{{ abonos_insumos }}</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <section class="result-box full-height">
+            <h3 class="result-box-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>
+              </svg>
+              Lo que indicaste de tu planta
+            </h3>
+            <div class="contexto-meta">
+              <span class="contexto-tag">{{ cultivo_nombre }}</span>
+              <span class="contexto-tag">{{ clima_nombre }}</span>
+            </div>
+            {% if senales %}
+              <div>
+                {% for item in senales %}
+                  <span class="chip-senal">{{ item }}</span>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p>No se marcó ninguna señal en esta consulta.</p>
+            {% endif %}
+          </section>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <a href="/" class="btn-volver">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Revisar otra planta
+        </a>
+      </div>
+    </section>
+
+    <p class="footer-note">HuertoExperto · Orientación para el cuidado responsable de tus cultivos</p>
+  </main>
+</body>
+</html>
