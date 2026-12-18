@@ -1,7 +1,27 @@
+import collections
+import collections.abc
+import os
+
+# Compatibilidad para librerías heredadas (como frozendict==1.2 / experta)
+# en versiones recientes de Python (3.10+ / 3.14) donde collections.Mapping
+# fue movido a collections.abc.
+for _attr in (
+    "Mapping",
+    "MutableMapping",
+    "Sequence",
+    "Set",
+    "MutableSet",
+    "Iterable",
+    "Callable",
+):
+    if not hasattr(collections, _attr) and hasattr(collections.abc, _attr):
+        setattr(collections, _attr, getattr(collections.abc, _attr))
+
 from experta import DefFacts, Fact, KnowledgeEngine, NOT, Rule, W
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-me")
 
 CULTIVOS_DISPONIBLES = [
     ("hortaliza_rastrera", "Hortalizas y rastreras (ayote, calabaza, huerta)"),
@@ -312,4 +332,5 @@ def index():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
