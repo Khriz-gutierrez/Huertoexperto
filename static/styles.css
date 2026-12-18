@@ -15,6 +15,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -40,6 +45,8 @@ a { text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  gap: 12px;
 }
 
 .brand-logo {
@@ -50,6 +57,7 @@ a { text-decoration: none; }
   font-size: 1.12rem;
   font-weight: 800;
   letter-spacing: -.4px;
+  min-width: 0;
 }
 
 .brand-logo:hover {
@@ -67,6 +75,7 @@ a { text-decoration: none; }
   color: white;
   background: linear-gradient(145deg, #329b60, #17613f);
   box-shadow: 0 7px 16px rgba(39,134,83,.22);
+  flex-shrink: 0;
 }
 
 .brand-mark svg { width: 23px; height: 23px; }
@@ -123,9 +132,10 @@ a { text-decoration: none; }
   font-weight: 700;
   letter-spacing: .55px;
   text-transform: uppercase;
+  max-width: 100%;
 }
 
-.eyebrow svg { width: 15px; height: 15px; }
+.eyebrow svg { width: 15px; height: 15px; flex-shrink: 0; }
 
 .hero-title {
   margin: 18px 0 11px;
@@ -153,6 +163,7 @@ a { text-decoration: none; }
   width: 205px;
   height: 205px;
   opacity: .9;
+  pointer-events: none;
 }
 
 .hero-art .orb {
@@ -207,6 +218,7 @@ a { text-decoration: none; }
   font-weight: 700;
   cursor: pointer;
   transition: all .18s ease;
+  min-width: 0;
 }
 
 .step-pill .step-num {
@@ -286,6 +298,7 @@ a { text-decoration: none; }
   background: #fff;
   cursor: pointer;
   transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .tarjeta-senal:hover {
@@ -351,6 +364,7 @@ a { text-decoration: none; }
   font-size: .92rem;
   font-weight: 600;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .form-footer {
@@ -392,6 +406,7 @@ a { text-decoration: none; }
   font-weight: 700;
   cursor: pointer;
   transition: all .18s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .btn-secundario:hover {
@@ -415,6 +430,7 @@ a { text-decoration: none; }
   font-weight: 700;
   cursor: pointer;
   transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .btn-diagnosticar:hover, .btn-volver:hover {
@@ -483,7 +499,12 @@ a { text-decoration: none; }
   gap: 15px;
 }
 
-.diagnostico-identidad { display: flex; align-items: center; gap: 15px; }
+.diagnostico-identidad {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
 
 .icono-estado {
   width: 54px;
@@ -506,6 +527,7 @@ a { text-decoration: none; }
   font-size: 1.12rem;
   font-weight: 750;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .motivo-texto {
@@ -585,6 +607,8 @@ a { text-decoration: none; }
   color: var(--forest);
   font-size: .79rem;
   font-weight: 700;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .chip-senal {
@@ -598,6 +622,8 @@ a { text-decoration: none; }
   color: #405a49;
   font-size: .8rem;
   font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .result-actions { margin-top: 23px; }
@@ -610,24 +636,64 @@ a { text-decoration: none; }
   font-size: .76rem;
 }
 
+/* Tablets y móviles medianos */
 @media (max-width: 767px) {
-  .topbar-huerto { height: 68px; }
+  .topbar-huerto { height: 64px; }
+  .brand-logo { font-size: 1rem; gap: 9px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
   .nav-caption { display: none; }
-  .page-wrap { padding: 24px 13px 42px; }
-  .hero-panel { min-height: 235px; padding: 28px 24px; border-radius: 20px; }
-  .hero-title { max-width: 520px; font-size: 2rem; }
-  .hero-description { max-width: 490px; font-size: .91rem; }
-  .hero-art { right: -35px; opacity: .28; }
-  .content-card { padding: 24px 19px; border-radius: 19px; }
-  .stepper-bar { grid-template-columns: 1fr; }
-  .section-heading { align-items: flex-start; flex-direction: column; }
+
+  .page-wrap { padding: 18px 12px 44px; }
+  .hero-panel { min-height: 0; padding: 24px 20px; border-radius: 20px; }
+  .hero-title { max-width: 100%; font-size: 1.75rem; letter-spacing: -.7px; margin: 14px 0 8px; }
+  .hero-description { max-width: 100%; font-size: .9rem; line-height: 1.58; }
+  .hero-art { right: -45px; bottom: -32px; width: 155px; height: 155px; opacity: .22; }
+  .hero-art .orb { width: 135px; height: 135px; }
+  .hero-art svg { width: 120px; height: 135px; right: 12px; bottom: 8px; }
+
+  .content-card { margin-top: 16px; padding: 20px 15px 22px; border-radius: 18px; }
+
+  .stepper-bar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+  }
+  .step-pill { padding: 10px 12px; min-height: 44px; font-size: .82rem; }
+
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .section-title { font-size: 1.08rem; }
+  .section-subtitle { font-size: .85rem; }
   .selection-count { align-self: flex-start; }
-  .form-footer { align-items: stretch; flex-direction: column; }
-  .step-actions { flex-direction: column; }
-  .btn-diagnosticar, .btn-secundario { width: 100%; }
-  .result-title { font-size: 1.35rem; }
-  .tarjeta-diagnostico-principal { padding: 19px; }
-  .encabezado-resultado { align-items: flex-start; flex-direction: column; }
+
+  .senales-grid > [class*="col-"] { margin-bottom: 10px; }
+  .tarjeta-senal { min-height: 62px; padding: 12px 13px; border-radius: 13px; gap: 11px; }
+  .texto-senal { font-size: .88rem; }
+
+  .form-footer { align-items: stretch; flex-direction: column; gap: 12px; padding-top: 18px; }
+  .step-actions { flex-direction: column-reverse; width: 100%; gap: 10px; }
+  .btn-diagnosticar, .btn-secundario, .btn-volver { width: 100%; min-height: 48px; }
+
+  .result-heading { gap: 11px; margin-bottom: 18px; }
+  .result-heading-icon { width: 42px; height: 42px; border-radius: 13px; }
+  .result-title { font-size: 1.32rem; }
+  .tarjeta-diagnostico-principal { padding: 17px 15px; border-radius: 15px; }
+  .encabezado-resultado { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .diagnostico-identidad { align-items: flex-start; gap: 12px; }
+  .icono-estado { width: 46px; height: 46px; border-radius: 13px; }
+  .problema-titulo { font-size: 1rem; }
+  .etiqueta-atencion { white-space: normal; line-height: 1.25; }
+
+  .result-box { padding: 16px 15px; border-radius: 15px; }
+  .chip-senal { margin: 0 5px 6px 0; padding: 7px 11px; font-size: .78rem; }
+}
+
+/* Teléfonos muy angostos (<= 400px) */
+@media (max-width: 400px) {
+  .hero-panel { padding: 20px 16px; }
+  .hero-title { font-size: 1.52rem; }
+  .eyebrow { font-size: .68rem; letter-spacing: .35px; padding: 6px 10px; }
+  .content-card { padding: 16px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
